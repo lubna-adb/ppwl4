@@ -18,6 +18,21 @@ const app = new Elysia()
       })
     }
   )
+
+  app.get(
+  "/products/:id",
+  ({ params, query }) => {
+    return { params, query }
+  },
+  {
+    params: t.Object({
+      id: t.Number()
+    }),
+    query: t.Object({
+      sort: t.Union([t.Literal("asc"), t.Literal("desc")])
+    })
+  }
+)
   .listen(3000);
 
 console.log(`🦊 Elysia is running at ${app.server?.hostname}:${app.server?.port}`);
